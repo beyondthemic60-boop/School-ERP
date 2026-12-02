@@ -77,10 +77,14 @@ export async function rotateRefresh(token: string) {
 
 export async function requireAuth(req: Request, _res: Response, next: NextFunction) {
   const h = req.headers.authorization;
-  if (!h?.startsWith('Bearer ')) throw unauthorized();
+  // GET downloads (PDF receipts, report cards) opened in the phone's browser pass the short-lived
+  // access token as ?access_token= because a browser tab cannot send an Authorization header.
+  const queryToken = req.method === 'GET' && typeof req.query.access_token === 'string' ? req.query.access_token : null;
+  const token = h?.startsWith('Bearer ') ? h.slice(7) : queryToken;
+  if (!token) throw unauthorized();
   let payload: { sub: string };
   try {
-    payload = jwt.verify(h.slice(7), env.JWT_SECRET) as { sub: string };
+    payload = jwt.verify(token, env.JWT_SECRET) as { sub: string };
   } catch {
     throw unauthorized('Session expired, please sign in again');
   }

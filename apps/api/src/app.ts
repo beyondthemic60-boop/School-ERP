@@ -14,7 +14,7 @@ import { communication } from './modules/communication';
 import { dashboard } from './modules/dashboard';
 import { exams } from './modules/exams';
 import { family } from './modules/family';
-import { fees, gatewayWebhook } from './modules/fees';
+import { checkoutPage, fees, gatewayWebhook } from './modules/fees';
 import { hr } from './modules/hr';
 import { operations } from './modules/operations';
 import { reports } from './modules/reports';
@@ -41,6 +41,7 @@ export function createApp() {
   app.use(['/api/auth/login', '/api/auth/otp'], authLimiter);
   app.use('/api/auth', auth);
   app.use('/api/public/admissions', authLimiter, publicAdmissions);
+  app.use('/api/payments/checkout', checkoutPage);
 
   const api = express.Router();
   api.use(requireAuth);

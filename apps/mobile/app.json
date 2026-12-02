@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "SchoolOS",
+    "slug": "schoolos",
+    "scheme": "schoolos",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "in.schoolos.app",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Take photos of homework to submit to the teacher.",
+        "NSPhotoLibraryUsageDescription": "Choose homework photos to submit to the teacher."
+      }
+    },
+    "android": {
+      "package": "in.schoolos.app",
+      "permissions": ["CAMERA", "POST_NOTIFICATIONS"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-notifications", { "color": "#2563EB" }],
+      ["expo-image-picker", { "photosPermission": "Choose homework photos to submit to the teacher." }],
+      ["expo-splash-screen", { "backgroundColor": "#FFFFFF" }]
+    ],
+    "experiments": { "typedRoutes": false },
+    "extra": {
+      "apiUrl": "http://localhost:4000",
+      "eas": { "projectId": "" }
+    }
+  }
+}

@@ -36,6 +36,21 @@ describe('fees', () => {
     expect(pdf.headers['content-type']).toBe('application/pdf');
   });
 
+  it('serves the mobile checkout page and accepts a URL token only for downloads', async () => {
+    const token = await parentLogin();
+    const p = as(token);
+    const kid = (await ananya()).student;
+    const acc = as(await login(ACCOUNTS));
+    const line = (await acc.post('/api/fees/lines', { studentId: kid.id, title: 'Field trip', amount: 450, dueDate: '2099-01-01' })).body;
+    const order = await p.post('/api/fees/orders', { studentId: kid.id, studentFeeIds: [line.id] });
+    const page = await api().get(`/api/payments/checkout/${order.body.orderId}?access_token=${token}`);
+    expect(page.status).toBe(200);
+    expect(page.text).toContain('Pay now');
+    // a GET download may use ?access_token=, a write may not
+    expect((await api().get(`/api/family/children?access_token=${token}`)).status).toBe(200);
+    expect((await api().post(`/api/family/leave?access_token=${token}`).send({})).status).toBe(401);
+  });
+
   it('collects at the counter and refuses to collect the same item twice', async () => {
     const acc = as(await login(ACCOUNTS));
     const def = await acc.get('/api/fees/defaulters?overdueDays=0');

@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: erp
+          POSTGRES_PASSWORD: erp
+          POSTGRES_DB: school_erp
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U erp" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - name: API tests
+        run: pnpm --filter @erp/api test
+        env:
+          TEST_DATABASE_URL: postgres://erp:erp@localhost:5432/school_erp_test
+      - name: Web build
+        run: pnpm --filter @erp/web build
+      - name: Mobile bundle (Android)
+        run: pnpm --filter @erp/mobile exec expo export --platform android --output-dir /tmp/expo-android

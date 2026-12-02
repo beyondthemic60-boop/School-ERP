@@ -1,0 +1,20 @@
+/** Same tokens as the web portal and the approved wireframes */
+export const C = {
+  ink: '#1A1D23',
+  muted: '#5B6270',
+  line: '#E3E6EB',
+  lineSoft: '#EEF0F3',
+  field: '#D5DAE1',
+  canvas: '#F6F7F9',
+  white: '#FFFFFF',
+  accent: '#2563EB',
+  accentInk: '#1D4ED8',
+  accentSoft: '#EFF4FF',
+  ok: '#15803D',
+  okSoft: '#E7F6EC',
+  warn: '#B45309',
+  warnSoft: '#FEF3E2',
+  warnLine: '#F5D3A8',
+  bad: '#B91C1C',
+  badSoft: '#FDECEC',
+};
