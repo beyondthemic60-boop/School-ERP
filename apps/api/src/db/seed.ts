@@ -187,9 +187,9 @@ async function main() {
   const vehicles = await db
     .insert(schema.vehicles)
     .values([
-      { schoolId: sid, regNo: 'KA-01-AB-1234', capacity: 40, driverName: 'Venkatesh', driverPhone: '+919845112233' },
-      { schoolId: sid, regNo: 'KA-01-AB-5678', capacity: 40, driverName: 'Shankar', driverPhone: '+919845445566' },
-      { schoolId: sid, regNo: 'KA-03-CD-9012', capacity: 32, driverName: 'Ravi Kumar', driverPhone: '+919845778899' },
+      { schoolId: sid, regNo: 'KA-01-AB-1234', capacity: 52, driverName: 'Venkatesh', driverPhone: '+919845112233' },
+      { schoolId: sid, regNo: 'KA-01-AB-5678', capacity: 52, driverName: 'Shankar', driverPhone: '+919845445566' },
+      { schoolId: sid, regNo: 'KA-03-CD-9012', capacity: 40, driverName: 'Ravi Kumar', driverPhone: '+919845778899' },
     ])
     .returning();
   const routeDefs = [
@@ -234,7 +234,7 @@ async function main() {
           house: pick(['Blue', 'Green', 'Red', 'Yellow']),
           bloodGroup: pick(['A+', 'B+', 'O+', 'AB+', 'O-']),
           address: `${Math.floor(rnd() * 200) + 1}, ${pick(['Koramangala', 'HSR Layout', 'BTM Layout', 'Indiranagar', 'Jayanagar'])}, Bengaluru`,
-          transportStopId: rnd() < 0.35 ? pick(allStops) : null,
+          transportStopId: rnd() < 0.22 ? pick(allStops) : null,
           admittedOn: `${birthYear + 6}-06-01`,
         })
         .returning();
@@ -305,8 +305,9 @@ async function main() {
     if (rnd() > pRate[idx]!) continue;
     const mode = pick(modes);
     const paidOn = addDays(l.dueDate, Math.floor(rnd() * 15) - 8);
+    if (paidOn > today) continue; // not paid yet
     await db.transaction((tx) =>
-      settleLines(tx, { schoolId: sid, studentId: l.studentId, lineIds: [l.id], mode, reference: mode === 'cheque' ? String(100000 + Math.floor(rnd() * 899999)) : null, collectedBy: accountsU.id, paidAt: new Date(`${paidOn > today ? today : paidOn}T${String(9 + Math.floor(rnd() * 7)).padStart(2, '0')}:15:00+05:30`) }),
+      settleLines(tx, { schoolId: sid, studentId: l.studentId, lineIds: [l.id], mode, reference: mode === 'cheque' ? String(100000 + Math.floor(rnd() * 899999)) : null, collectedBy: accountsU.id, paidAt: new Date(`${paidOn}T${String(9 + Math.floor(rnd() * 7)).padStart(2, '0')}:15:00+05:30`) }),
     );
   }
   await db.insert(schema.concessions).values([

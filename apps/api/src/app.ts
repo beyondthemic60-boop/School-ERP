@@ -36,8 +36,10 @@ export function createApp() {
   app.get('/health', (_req, res) => res.json({ ok: true }));
   app.use('/files', filesStatic);
 
-  const authLimiter = rateLimit({ windowMs: 15 * 60_000, limit: env.NODE_ENV === 'test' ? 10_000 : 30 });
-  app.use('/api/auth', authLimiter, auth);
+  // brute-force protection on sign-in and OTP only (not on /me or token refresh)
+  const authLimiter = rateLimit({ windowMs: 15 * 60_000, limit: env.NODE_ENV === 'test' ? 10_000 : 30, standardHeaders: 'draft-7', legacyHeaders: false });
+  app.use(['/api/auth/login', '/api/auth/otp'], authLimiter);
+  app.use('/api/auth', auth);
   app.use('/api/public/admissions', authLimiter, publicAdmissions);
 
   const api = express.Router();

@@ -68,6 +68,7 @@ export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
     ...MODULES.flatMap((m) => [`${m}:view`, `${m}:approve`, `${m}:export`] as Permission[]),
     'communication:create',
     'communication:edit',
+    'admissions:create',
     'admissions:edit',
   ],
   office_admin: [
