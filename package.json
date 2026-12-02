@@ -1,0 +1,17 @@
+{
+  "name": "school-erp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SchoolOS — school management ERP: web portal, API and iOS/Android app",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev:api": "pnpm --filter @erp/api dev",
+    "dev:web": "pnpm --filter @erp/web dev",
+    "dev:mobile": "pnpm --filter @erp/mobile start",
+    "db:migrate": "pnpm --filter @erp/api db:migrate",
+    "db:seed": "pnpm --filter @erp/api db:seed",
+    "test": "pnpm --filter @erp/api test",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm --filter @erp/shared build && pnpm --filter @erp/api build && pnpm --filter @erp/web build"
+  }
+}

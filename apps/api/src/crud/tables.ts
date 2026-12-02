@@ -1,0 +1,37 @@
+import type { PgTable } from 'drizzle-orm/pg-core';
+import { schema } from '../db';
+
+/** Resource key (see @erp/shared RESOURCES) → Drizzle table */
+export const TABLES: Record<string, PgTable> = {
+  academicYears: schema.academicYears,
+  classes: schema.classes,
+  sections: schema.sections,
+  subjects: schema.subjects,
+  users: schema.users,
+  students: schema.students,
+  guardians: schema.guardians,
+  enquiries: schema.enquiries,
+  leaveRequests: schema.leaveRequests,
+  feeHeads: schema.feeHeads,
+  feeStructures: schema.feeStructures,
+  feeInstallments: schema.feeInstallments,
+  concessions: schema.concessions,
+  expenses: schema.expenses,
+  events: schema.events,
+  periods: schema.periods,
+  homework: schema.homework,
+  lessonPlans: schema.lessonPlans,
+  studyMaterials: schema.studyMaterials,
+  gradingScales: schema.gradingScales,
+  exams: schema.exams,
+  examSubjects: schema.examSubjects,
+  quizzes: schema.quizzes,
+  staff: schema.staff,
+  leaveTypes: schema.leaveTypes,
+  vehicles: schema.vehicles,
+  routes: schema.routes,
+  stops: schema.stops,
+  books: schema.books,
+  items: schema.items,
+  hostelRooms: schema.hostelRooms,
+};
