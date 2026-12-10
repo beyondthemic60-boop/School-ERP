@@ -15,7 +15,10 @@ export default async function setup() {
   await admin.query(`create database "${dbName}"`);
   await admin.end();
   const env = { ...process.env, DATABASE_URL: url.toString(), NODE_ENV: 'test' };
-  const tsx = path.resolve(here, '../node_modules/.bin/tsx');
-  execFileSync(tsx, ['src/db/migrate.ts'], { cwd: path.resolve(here, '..'), env, stdio: 'inherit' });
-  execFileSync(tsx, ['src/db/seed.ts'], { cwd: path.resolve(here, '..'), env, stdio: 'ignore' });
+  // Run through Node itself with tsx loaded, so it works on Windows, Mac and Linux alike
+  // (the node_modules/.bin/tsx shortcut is a different file on Windows).
+  const run = (file: string, stdio: 'inherit' | 'ignore') =>
+    execFileSync(process.execPath, ['--import', 'tsx', file], { cwd: path.resolve(here, '..'), env, stdio });
+  run('src/db/migrate.ts', 'inherit');
+  run('src/db/seed.ts', 'ignore');
 }
