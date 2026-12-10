@@ -426,11 +426,14 @@ export const checkoutPage = Router();
 checkoutPage.get('/:orderId', async (req, res) => {
   const orderId = String(req.params.orderId);
   const token = String(req.query.access_token ?? '');
+  // Where to send the parent back to: the installed app (schoolos://) or Expo Go during development (exp://)
+  const ret = String(req.query.return ?? '');
+  const backTo = /^(schoolos|exp|exps):\/\//.test(ret) ? ret : 'schoolos://payment';
   const pay = await db.query.payments.findFirst({ where: eq(schema.payments.gatewayOrderId, orderId) });
   if (!pay) throw notFound('Order not found');
   const school = await db.query.schools.findFirst({ where: eq(schema.schools.id, pay.schoolId) });
   const live = !!(env.RAZORPAY_KEY_ID && env.RAZORPAY_KEY_SECRET);
-  const cfg = JSON.stringify({ orderId, token, amount: Math.round(Number(pay.amount) * 100), key: env.RAZORPAY_KEY_ID, name: school?.name ?? 'School fees', live });
+  const cfg = JSON.stringify({ orderId, token, backTo, amount: Math.round(Number(pay.amount) * 100), key: env.RAZORPAY_KEY_ID, name: school?.name ?? 'School fees', live }).replace(/</g, '\\u003c');
   res.setHeader('content-security-policy', "default-src 'self' https://checkout.razorpay.com https://api.razorpay.com; script-src 'unsafe-inline' https://checkout.razorpay.com; style-src 'unsafe-inline'; frame-src https://api.razorpay.com https://checkout.razorpay.com; connect-src 'self' https://api.razorpay.com");
   res.type('html').send(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pay fees</title>
 <style>body{font-family:system-ui,sans-serif;margin:0;padding:32px 20px;color:#1a1d23;text-align:center}button{width:100%;height:52px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:600}p{color:#5b6270}</style>
@@ -438,7 +441,7 @@ ${live ? '<script src="https://checkout.razorpay.com/v1/checkout.js"></script>' 
 <h2>${(school?.name ?? '').replace(/[<>&]/g, '')}</h2><p id="m">Amount: ₹${Number(pay.amount).toLocaleString('en-IN')}</p><button id="b">Pay now</button>
 <script>
 const c=${cfg};
-const back=(s)=>{location.href='schoolos://payment?status='+s};
+const back=(s)=>{location.href=c.backTo+(c.backTo.includes('?')?'&':'?')+'status='+s};
 async function confirm(r){const x=await fetch('/api/fees/orders/confirm',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+c.token},body:JSON.stringify(r)});back(x.ok?'success':'failed')}
 document.getElementById('b').onclick=async()=>{
  if(!c.live){const r=await fetch('/api/fees/orders/'+c.orderId+'/sandbox-pay',{method:'POST',headers:{authorization:'Bearer '+c.token}});return confirm(await r.json())}

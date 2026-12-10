@@ -32,8 +32,9 @@ export default function FeesScreen() {
     try {
       const order = await api<{ orderId: string }>('/api/fees/orders', { method: 'POST', json: { studentId: child.student.id, studentFeeIds: [...sel] } });
       // Hosted checkout (Razorpay, or the sandbox when no keys are configured) returns to schoolos://payment
-      const url = `${authedUrl(`/api/payments/checkout/${order.orderId}`)}`;
-      const r = await WebBrowser.openAuthSessionAsync(url, Linking.createURL('payment'));
+      const returnUrl = Linking.createURL('payment');
+      const url = authedUrl(`/api/payments/checkout/${order.orderId}?return=${encodeURIComponent(returnUrl)}`);
+      const r = await WebBrowser.openAuthSessionAsync(url, returnUrl);
       const status = r.type === 'success' ? new URL(r.url).searchParams.get('status') : 'cancelled';
       if (status === 'success') Alert.alert('Payment received', 'Your receipt is in payment history.');
       else if (status === 'failed') Alert.alert('Payment failed', 'No money was taken. Please try again.');
