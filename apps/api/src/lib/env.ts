@@ -22,6 +22,11 @@ const EnvSchema = z.object({
     .optional()
     .transform((v) => v === 'true'),
   UPLOAD_DIR: z.string().default('./uploads'),
+  // Public demo with fake data only: lets OTP_DEV_ECHO stay on in production so testers can log in
+  DEMO_MODE: z
+    .string()
+    .optional()
+    .transform((v) => v === 'true'),
 });
 
 export const env = EnvSchema.parse(process.env);
@@ -30,5 +35,5 @@ if (env.NODE_ENV === 'production') {
   if (env.JWT_SECRET.startsWith('dev-') || env.JWT_REFRESH_SECRET.startsWith('dev-')) {
     throw new Error('Set real JWT_SECRET and JWT_REFRESH_SECRET in production');
   }
-  if (env.OTP_DEV_ECHO) throw new Error('OTP_DEV_ECHO must be false in production');
+  if (env.OTP_DEV_ECHO && !env.DEMO_MODE) throw new Error('OTP_DEV_ECHO must be false in production (unless DEMO_MODE=true for a demo with fake data)');
 }
