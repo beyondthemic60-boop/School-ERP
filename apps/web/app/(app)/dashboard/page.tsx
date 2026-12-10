@@ -67,7 +67,7 @@ export default function Dashboard() {
               <div key={w.date} className="flex flex-1 flex-col items-center gap-1.5">
                 <div className={clsx('text-xs', w.date === s.date ? 'font-semibold' : 'text-muted')}>{w.percent === null ? '—' : `${Math.round(w.percent)}%`}</div>
                 <div
-                  className={clsx('w-full rounded-t-md', w.percent === null ? 'bg-[#e9ecf0]' : w.date === s.date ? 'bg-accent' : 'bg-[#c7d7fb]')}
+                  className={clsx('w-full rounded-t-md', w.percent === null ? 'bg-[#e9ecf0]' : w.date === s.date ? 'bg-accent' : 'bg-accent/30')}
                   style={{ height: w.percent === null ? 4 : Math.max(8, (w.percent - 50) * 2.4) }}
                 />
               </div>
