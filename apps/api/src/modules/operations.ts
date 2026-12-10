@@ -11,7 +11,7 @@ import { guardianUserIds, notifyUsers } from '../lib/notify';
 
 export const operations = Router();
 
-export const LIBRARY_FINE_PER_DAY = 2; // ₹ per day late
+export const LIBRARY_FINE_PER_DAY = 5; // ₹ per day late
 
 // ── Library ────────────────────────────────────────────────
 operations.post('/library/issue', requirePerm('library:create'), async (req, res) => {
