@@ -436,7 +436,7 @@ checkoutPage.get('/:orderId', async (req, res) => {
   const cfg = JSON.stringify({ orderId, token, backTo, amount: Math.round(Number(pay.amount) * 100), key: env.RAZORPAY_KEY_ID, name: school?.name ?? 'School fees', live }).replace(/</g, '\\u003c');
   res.setHeader('content-security-policy', "default-src 'self' https://checkout.razorpay.com https://api.razorpay.com; script-src 'unsafe-inline' https://checkout.razorpay.com; style-src 'unsafe-inline'; frame-src https://api.razorpay.com https://checkout.razorpay.com; connect-src 'self' https://api.razorpay.com");
   res.type('html').send(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pay fees</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;padding:32px 20px;color:#1a1d23;text-align:center}button{width:100%;height:52px;border:0;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:600}p{color:#5b6270}</style>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:32px 20px;color:#1a1d23;text-align:center}button{width:100%;height:52px;border:0;border-radius:12px;background:##0d9488;color:#fff;font-size:16px;font-weight:600}p{color:#5b6270}</style>
 ${live ? '<script src="https://checkout.razorpay.com/v1/checkout.js"></script>' : ''}</head><body>
 <h2>${(school?.name ?? '').replace(/[<>&]/g, '')}</h2><p id="m">Amount: ₹${Number(pay.amount).toLocaleString('en-IN')}</p><button id="b">Pay now</button>
 <script>
